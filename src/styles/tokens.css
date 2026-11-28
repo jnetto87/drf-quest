@@ -1,0 +1,79 @@
+:root {
+  --color-bg: #0f1419;
+  --color-surface: #1a2029;
+  --color-surface-raised: #212833;
+  --color-border: #2c3642;
+
+  --color-primary: #58cc02;
+  --color-primary-dark: #3e9401;
+  --color-primary-contrast: #0f1419;
+
+  --color-accent: #1cb0f6;
+  --color-accent-dark: #0e87c2;
+
+  --color-danger: #ff4b4b;
+  --color-warning: #ffc800;
+
+  --color-text: #e8edf3;
+  --color-text-muted: #8a97a8;
+  --color-text-dim: #5c6b7a;
+
+  --color-locked: #2c3642;
+  --color-locked-text: #5c6b7a;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-raised: 0 4px 0 rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
+
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', 'Courier New', monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
+}
