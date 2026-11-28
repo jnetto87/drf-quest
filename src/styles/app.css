@@ -15,6 +15,226 @@
   margin: 0 auto;
 }
 
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cabecalho__logo {
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+.cabecalho__logo-destaque {
+  color: var(--color-primary);
+}
+
+.cabecalho__indicadores {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.indicador {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+.indicador:hover {
+  border-color: var(--color-text-dim);
+}
+.indicador:active {
+  transform: scale(0.95);
+}
+.indicador--streak {
+  color: #ff9600;
+}
+.indicador--streak svg {
+  fill: #ff9600;
+}
+.indicador--xp {
+  color: var(--color-accent);
+}
+.indicador--xp svg {
+  fill: var(--color-accent);
+}
+
+/* Modal de informação dos indicadores */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  animation: entrada-suave 0.15s ease;
+}
+
+.modal-cartao {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.modal-cartao__fechar {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 32px;
+  height: 32px;
+}
+
+.modal-cartao__icone {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-2);
+}
+
+.modal-cartao__titulo {
+  margin: 0 0 var(--space-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.modal-cartao__numero-grande {
+  font-size: 2.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.modal-cartao__rotulo {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-5);
+}
+
+/* Compatibilidade com o modal simples antigo (caso ainda exista em algum lugar) */
+.modal-cartao__valor {
+  font-size: 2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-2);
+}
+.modal-cartao h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 1.05rem;
+}
+.modal-cartao p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Barra de progresso dentro do modal (marco de XP) */
+.modal-progresso {
+  width: 100%;
+  height: 10px;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+}
+.modal-progresso__preenchida {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.3s ease;
+}
+.modal-progresso__preenchida--xp {
+  background: var(--color-accent);
+}
+.modal-progresso__texto {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+/* Lista de estatísticas (lições/exercícios concluídos) */
+.modal-stats {
+  width: 100%;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.modal-stats__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+.modal-stats__item span {
+  color: var(--color-text-muted);
+}
+.modal-stats__item strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grid da semana (modal de sequência) */
+.semana-grid {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.semana-dia-coluna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+.semana-dia-letra {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-text-dim);
+}
+.semana-dia {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff9600;
+}
+.semana-dia--estudado {
+  background: rgba(255, 150, 0, 0.15);
+  border-color: #ff9600;
+}
+.semana-dia--hoje {
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+}
+
 .app__conteudo {
   flex: 1;
   overflow-y: auto;
@@ -28,10 +248,13 @@
   left: 0;
   right: 0;
   display: flex;
+  gap: var(--space-2);
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
   max-width: 640px;
   margin: 0 auto;
+  padding: var(--space-2) var(--space-3);
+  padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
 }
 
 .app__nav-item {
@@ -39,16 +262,33 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-3) 0;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--space-2) 0;
   background: none;
   border: none;
+  border-radius: var(--radius-md);
   color: var(--color-text-dim);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.app__nav-icone {
+  display: flex;
+  transition: transform 0.15s ease;
+}
+
+.app__nav-rotulo {
+  letter-spacing: 0.01em;
 }
 
 .app__nav-item--ativo {
   color: var(--color-primary);
+  background: rgba(88, 204, 2, 0.12);
+}
+.app__nav-item--ativo .app__nav-icone {
+  transform: translateY(-1px);
 }
 
 /* Seção */
@@ -529,23 +769,82 @@
   padding: var(--space-4);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  text-align: center;
-}
-.cartao-estatistica__icone {
-  color: var(--color-primary);
+  gap: var(--space-1);
 }
 .cartao-estatistica__valor {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 .cartao-estatistica__rotulo {
   color: var(--color-text-muted);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
-.estatisticas__detalhe {
-  text-align: center;
-  color: var(--color-text-muted);
-  margin-top: var(--space-5);
+
+.estatisticas__subtitulo {
+  margin: var(--space-7) 0 var(--space-4);
+  font-size: 1.1rem;
+}
+
+.progresso-secao {
+  margin-bottom: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.progresso-secao__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-raised);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.progresso-secao__cabecalho strong {
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.progresso-unidade-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.progresso-unidade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.85rem;
+}
+.progresso-unidade:last-child {
+  border-bottom: none;
+}
+.progresso-unidade__titulo {
+  color: var(--color-text);
+}
+.progresso-unidade__status {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.progresso-unidade__status--concluida {
+  color: var(--color-primary);
+  background: rgba(88, 204, 2, 0.12);
+}
+.progresso-unidade__status--andamento {
+  color: var(--color-accent);
+  background: rgba(28, 176, 246, 0.12);
+}
+.progresso-unidade__status--pendente {
+  color: var(--color-text-dim);
+  background: var(--color-locked);
 }

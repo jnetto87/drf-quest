@@ -1,17 +1,9 @@
-import { unidade1 } from './unidade1.js';
-import { unidade2 } from './unidade2.js';
+import { secao1 } from './secao-1/index.js';
 
-// v1: só a Seção 1, juntando as unidades já prontas. Unidades novas (3-4 lições cada)
-// entram aqui dentro do array "unidades" dela, e uma Seção 2 vira um novo objeto no array abaixo.
-export const secoes = [
-  {
-    id: 'secao-1',
-    numero: 1,
-    titulo: 'Fundamentos de APIs com Django REST Framework',
-    descricao: 'Da teoria de API até os primeiros recursos do DRF.',
-    unidades: [unidade1, unidade2],
-  },
-];
+// Cada seção nova vira uma pasta própria (secao-2/, secao-3/...) com um index.js
+// igual esse, e entra aqui no array. Cada unidade dentro dela também é uma pasta
+// própria (unidade-1/, unidade-2/...), igual já está organizado dentro de secao-1/.
+export const secoes = [secao1];
 
 // Achata seções > unidades > lições numa lista única, na ordem em que aparecem.
 // É essa ordem que define o desbloqueio sequencial da trilha.
@@ -25,4 +17,31 @@ export function flattenLicoes() {
     }
   }
   return flat;
+}
+
+// Soma quantas lições e exercícios existem no currículo inteiro — usado nos
+// cartões de progresso (ex: modal de XP no cabeçalho).
+export function contarTotais() {
+  let unidades = 0;
+  let licoes = 0;
+  let exercicios = 0;
+  for (const secao of secoes) {
+    unidades += secao.unidades.length;
+    for (const unidade of secao.unidades) {
+      licoes += unidade.licoes.length;
+      for (const licao of unidade.licoes) {
+        exercicios += licao.exercicios.length;
+      }
+    }
+  }
+  return { unidades, licoes, exercicios };
+}
+
+// Status de uma unidade conforme as lições concluídas: 'concluida', 'andamento' ou 'pendente'.
+export function statusUnidade(unidade, progresso) {
+  const total = unidade.licoes.length;
+  const feitas = unidade.licoes.filter((l) => progresso.licoesConcluidas[l.id]).length;
+  if (feitas === total) return 'concluida';
+  if (feitas > 0) return 'andamento';
+  return 'pendente';
 }

@@ -1,26 +1,32 @@
-import { Flame, Star, Target, BookCheck } from 'lucide-react';
-import { secoes } from '../curriculum/index.js';
+import { secoes, contarTotais, statusUnidade } from '../curriculum/index.js';
 
-function contarTotalLicoes() {
-  return secoes.reduce(
-    (soma, secao) => soma + secao.unidades.reduce((s, u) => s + u.licoes.length, 0),
-    0
-  );
-}
+const ROTULO_STATUS = {
+  concluida: 'Concluída',
+  andamento: 'Em andamento',
+  pendente: 'Não iniciada',
+};
 
 export default function Estatisticas({ progresso }) {
-  const totalLicoes = contarTotalLicoes();
+  const { unidades: totalUnidades, licoes: totalLicoes, exercicios: totalExercicios } = contarTotais();
+
   const licoesConcluidas = Object.keys(progresso.licoesConcluidas).length;
-  const taxaAcerto =
-    progresso.exerciciosRespondidos > 0
-      ? Math.round((progresso.acertosTotais / progresso.exerciciosRespondidos) * 100)
-      : 0;
+  const exerciciosConcluidos = Object.values(progresso.licoesConcluidas).reduce(
+    (soma, l) => soma + l.total,
+    0
+  );
+
+  let unidadesDominadas = 0;
+  for (const secao of secoes) {
+    for (const unidade of secao.unidades) {
+      if (statusUnidade(unidade, progresso) === 'concluida') unidadesDominadas += 1;
+    }
+  }
 
   const cartoes = [
-    { icone: <Star size={22} />, valor: progresso.xp, rotulo: 'XP total' },
-    { icone: <Flame size={22} />, valor: progresso.streak, rotulo: 'Dias seguidos estudando' },
-    { icone: <Target size={22} />, valor: `${taxaAcerto}%`, rotulo: 'Taxa de acerto' },
-    { icone: <BookCheck size={22} />, valor: `${licoesConcluidas}/${totalLicoes}`, rotulo: 'Lições concluídas' },
+    { valor: progresso.xp, rotulo: 'XP acumulado' },
+    { valor: `${licoesConcluidas}/${totalLicoes}`, rotulo: 'Lições concluídas' },
+    { valor: `${exerciciosConcluidos}/${totalExercicios}`, rotulo: 'Exercícios concluídos' },
+    { valor: `${unidadesDominadas}/${totalUnidades}`, rotulo: 'Unidades dominadas' },
   ];
 
   return (
@@ -28,15 +34,48 @@ export default function Estatisticas({ progresso }) {
       <div className="estatisticas__grid">
         {cartoes.map((c) => (
           <div key={c.rotulo} className="cartao-estatistica">
-            <div className="cartao-estatistica__icone">{c.icone}</div>
             <div className="cartao-estatistica__valor">{c.valor}</div>
             <div className="cartao-estatistica__rotulo">{c.rotulo}</div>
           </div>
         ))}
       </div>
-      <p className="estatisticas__detalhe">
-        {progresso.exerciciosRespondidos} exercícios respondidos no total, {progresso.acertosTotais} certos.
-      </p>
+
+      <h2 className="estatisticas__subtitulo">Progresso por unidade</h2>
+
+      {secoes.map((secao) => {
+        const concluidasNaSecao = secao.unidades.filter(
+          (u) => statusUnidade(u, progresso) === 'concluida'
+        ).length;
+
+        return (
+          <div key={secao.id} className="progresso-secao">
+            <div className="progresso-secao__cabecalho">
+              <span>
+                Seção {secao.numero} · {secao.titulo}
+              </span>
+              <strong>
+                {concluidasNaSecao}/{secao.unidades.length}
+              </strong>
+            </div>
+
+            <ul className="progresso-unidade-lista">
+              {secao.unidades.map((unidade) => {
+                const status = statusUnidade(unidade, progresso);
+                return (
+                  <li key={unidade.id} className="progresso-unidade">
+                    <span className="progresso-unidade__titulo">
+                      Unidade {unidade.numero}: {unidade.titulo}
+                    </span>
+                    <span className={`progresso-unidade__status progresso-unidade__status--${status}`}>
+                      {ROTULO_STATUS[status]}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
     </div>
   );
 }

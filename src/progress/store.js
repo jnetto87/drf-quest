@@ -6,6 +6,7 @@ const estadoInicial = {
   xp: 0,
   streak: 0,
   ultimoEstudoISO: null, // data (YYYY-MM-DD) do último dia em que ele estudou
+  diasEstudados: [], // ['2026-11-24', '2026-11-25', ...] — alimenta o grid semanal do modal de sequência
   licoesConcluidas: {}, // { [licaoId]: { concluidaEm, acertos, total } }
   exerciciosErrados: {}, // { [exercicioId]: quantidadeDeErros } — alimenta o filtro "refazer o que errei"
   exerciciosRespondidos: 0,
@@ -50,7 +51,11 @@ export async function registrarEstudoHoje() {
     // diff > 1 => quebrou a sequência, volta pra 1
   }
 
-  return salvar({ ...estado, streak: novoStreak, ultimoEstudoISO: hoje });
+  const diasEstudados = estado.diasEstudados.includes(hoje)
+    ? estado.diasEstudados
+    : [...estado.diasEstudados, hoje];
+
+  return salvar({ ...estado, streak: novoStreak, ultimoEstudoISO: hoje, diasEstudados });
 }
 
 export async function registrarRespostaExercicio({ exercicioId, correto, xpPorAcerto = 10 }) {
@@ -90,4 +95,33 @@ export function licaoEstaConcluida(progresso, licaoId) {
 
 export async function resetarProgresso() {
   return salvar({ ...estadoInicial });
+}
+
+// Marcos de XP a cada 175 pontos: ao bater um marco, o "próximo marco" avança mais 175.
+export function proximoMarcoXP(xp, passo = 175) {
+  if (xp % passo === 0) return xp + passo;
+  return Math.ceil(xp / passo) * passo;
+}
+
+const DIAS_SEMANA = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']; // Dom, Seg, Ter, Qua, Qui, Sex, Sáb
+
+// Retorna os 7 dias da semana atual (domingo a sábado), marcando quais foram estudados.
+export function obterSemanaAtual(diasEstudados) {
+  const hoje = new Date();
+  const hojeISOAtual = hojeISO();
+  const domingo = new Date(hoje);
+  domingo.setDate(hoje.getDate() - hoje.getDay());
+
+  const semana = [];
+  for (let i = 0; i < 7; i++) {
+    const dia = new Date(domingo);
+    dia.setDate(domingo.getDate() + i);
+    const iso = dia.toISOString().slice(0, 10);
+    semana.push({
+      letra: DIAS_SEMANA[i],
+      estudado: diasEstudados.includes(iso),
+      hoje: iso === hojeISOAtual,
+    });
+  }
+  return semana;
 }
