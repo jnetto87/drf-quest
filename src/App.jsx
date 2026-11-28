@@ -16,7 +16,6 @@ export default function App() {
   const [aba, setAba] = useState('aprender');
   const [progresso, setProgresso] = useState(null);
   const [licaoAtiva, setLicaoAtiva] = useState(null);
-  const [resumoConclusao, setResumoConclusao] = useState(null);
 
   const atualizarProgresso = useCallback(async () => {
     const atual = await carregarProgresso();
@@ -36,9 +35,8 @@ export default function App() {
       <LicaoView
         licao={licaoAtiva}
         onSair={() => setLicaoAtiva(null)}
-        onConcluida={async (resumo) => {
+        onConcluida={async () => {
           await atualizarProgresso();
-          setResumoConclusao(resumo);
           setLicaoAtiva(null);
         }}
       />
@@ -48,18 +46,6 @@ export default function App() {
   return (
     <div className="app">
       <main className="app__conteudo">
-        {resumoConclusao && (
-          <div className="banner-conclusao">
-            <strong>Lição concluída!</strong>
-            <span>
-              {resumoConclusao.acertos}/{resumoConclusao.total} exercícios certos
-            </span>
-            <button className="icone-botao" onClick={() => setResumoConclusao(null)}>
-              ✕
-            </button>
-          </div>
-        )}
-
         {aba === 'aprender' && (
           <Aprender progresso={progresso} onAbrirLicao={(licao) => setLicaoAtiva(licao)} />
         )}

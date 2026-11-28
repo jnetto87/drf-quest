@@ -48,7 +48,10 @@ export default function MultiplaEscolha({ exercicio, onResponder }) {
 
       {respondido && (
         <div className={`feedback ${selecionada === exercicio.correta ? 'feedback--correto' : 'feedback--errado'}`}>
-          <strong>{selecionada === exercicio.correta ? 'Correto!' : 'Quase lá.'}</strong>
+          <div className="feedback__titulo">
+            {selecionada === exercicio.correta ? <Check size={18} /> : <X size={18} />}
+            <strong>{selecionada === exercicio.correta ? 'Correto!' : 'Quase lá.'}</strong>
+          </div>
           <p>{exercicio.explicacao}</p>
         </div>
       )}

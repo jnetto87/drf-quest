@@ -277,4 +277,3 @@ export const unidade1 = {
   ],
 };
 
-export const unidades = [unidade1];

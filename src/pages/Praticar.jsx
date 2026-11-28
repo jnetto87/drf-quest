@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { unidades } from '../curriculum/unidade1.js';
+import { secoes } from '../curriculum/index.js';
 import MultiplaEscolha from '../exercises/MultiplaEscolha.jsx';
 import VerdadeiroFalso from '../exercises/VerdadeiroFalso.jsx';
 import CompletarLacuna from '../exercises/CompletarLacuna.jsx';
@@ -15,11 +15,13 @@ const COMPONENTE_POR_TIPO = {
 // (não faz sentido "praticar" algo que ele nunca estudou).
 function exerciciosDisponiveis(progresso) {
   const lista = [];
-  for (const unidade of unidades) {
-    for (const licao of unidade.licoes) {
-      if (!progresso.licoesConcluidas[licao.id]) continue;
-      for (const exercicio of licao.exercicios) {
-        lista.push({ ...exercicio, unidadeTitulo: unidade.titulo, licaoTitulo: licao.titulo });
+  for (const secao of secoes) {
+    for (const unidade of secao.unidades) {
+      for (const licao of unidade.licoes) {
+        if (!progresso.licoesConcluidas[licao.id]) continue;
+        for (const exercicio of licao.exercicios) {
+          lista.push({ ...exercicio, unidadeTitulo: unidade.titulo, licaoTitulo: licao.titulo });
+        }
       }
     }
   }

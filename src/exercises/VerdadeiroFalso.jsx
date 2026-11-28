@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Check, X } from 'lucide-react';
 
 export default function VerdadeiroFalso({ exercicio, onResponder }) {
   const [escolha, setEscolha] = useState(null);
@@ -38,7 +39,10 @@ export default function VerdadeiroFalso({ exercicio, onResponder }) {
 
       {respondido && (
         <div className={`feedback ${escolha === exercicio.correta ? 'feedback--correto' : 'feedback--errado'}`}>
-          <strong>{escolha === exercicio.correta ? 'Correto!' : 'Quase lá.'}</strong>
+          <div className="feedback__titulo">
+            {escolha === exercicio.correta ? <Check size={18} /> : <X size={18} />}
+            <strong>{escolha === exercicio.correta ? 'Correto!' : 'Quase lá.'}</strong>
+          </div>
           <p>{exercicio.explicacao}</p>
         </div>
       )}

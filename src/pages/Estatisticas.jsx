@@ -1,8 +1,11 @@
 import { Flame, Star, Target, BookCheck } from 'lucide-react';
-import { unidades } from '../curriculum/unidade1.js';
+import { secoes } from '../curriculum/index.js';
 
 function contarTotalLicoes() {
-  return unidades.reduce((soma, u) => soma + u.licoes.length, 0);
+  return secoes.reduce(
+    (soma, secao) => soma + secao.unidades.reduce((s, u) => s + u.licoes.length, 0),
+    0
+  );
 }
 
 export default function Estatisticas({ progresso }) {

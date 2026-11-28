@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Check, X } from 'lucide-react';
 
 // Normaliza pra aceitar variações razoáveis: maiúsculas/minúsculas, espaços extras,
 // aspas simples/duplas e ponto e vírgula no final não devem reprovar uma resposta certa.
@@ -58,7 +59,10 @@ export default function CompletarLacuna({ exercicio, onResponder }) {
 
       {respondido && (
         <div className={`feedback ${correto ? 'feedback--correto' : 'feedback--errado'}`}>
-          <strong>{correto ? 'Correto!' : 'Quase lá.'}</strong>
+          <div className="feedback__titulo">
+            {correto ? <Check size={18} /> : <X size={18} />}
+            <strong>{correto ? 'Correto!' : 'Quase lá.'}</strong>
+          </div>
           <p>{exercicio.explicacao}</p>
           {!correto && (
             <p>

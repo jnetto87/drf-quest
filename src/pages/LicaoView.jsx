@@ -53,11 +53,14 @@ export default function LicaoView({ licao, onSair, onConcluida }) {
             style={{ width: `${((etapa + 1) / totalEtapas) * 100}%` }}
           />
         </div>
+        <span className="licao__passo-contador">
+          {etapa + 1}/{totalEtapas}
+        </span>
       </header>
 
       <main className="licao__conteudo">
         {etapa === 0 && (
-          <div className="conteudo-licao">
+          <div className="conteudo-licao" key="conteudo">
             <h2>{licao.titulo}</h2>
             {licao.conteudo.map((bloco, i) =>
               bloco.tipo === 'texto' ? (
