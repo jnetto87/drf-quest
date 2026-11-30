@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Flame, Gem, X } from 'lucide-react';
+import { Flame, Gem, X, RefreshCw } from 'lucide-react';
 import { proximoMarcoXP, obterSemanaAtual } from '../progress/store.js';
 import { contarTotais } from '../curriculum/index.js';
+import PainelSincronizacao from './PainelSincronizacao.jsx';
 
 const PASSO_XP = 175;
 
-export default function Cabecalho({ progresso }) {
-  const [modalAberto, setModalAberto] = useState(null); // 'xp' | 'streak' | null
+export default function Cabecalho({ progresso, onProgressoAtualizado }) {
+  const [modalAberto, setModalAberto] = useState(null); // 'xp' | 'streak' | 'sync' | null
 
   return (
     <header className="cabecalho">
@@ -15,6 +16,13 @@ export default function Cabecalho({ progresso }) {
       </span>
 
       <div className="cabecalho__indicadores">
+        <button
+          className="icone-botao cabecalho__sync"
+          onClick={() => setModalAberto('sync')}
+          aria-label="Sincronizar progresso"
+        >
+          <RefreshCw size={18} />
+        </button>
         <button
           className="indicador indicador--streak"
           onClick={() => setModalAberto('streak')}
@@ -31,6 +39,13 @@ export default function Cabecalho({ progresso }) {
 
       {modalAberto === 'xp' && <ModalXP progresso={progresso} onFechar={() => setModalAberto(null)} />}
       {modalAberto === 'streak' && <ModalStreak progresso={progresso} onFechar={() => setModalAberto(null)} />}
+      {modalAberto === 'sync' && (
+        <PainelSincronizacao
+          progresso={progresso}
+          onFechar={() => setModalAberto(null)}
+          onProgressoAtualizado={onProgressoAtualizado}
+        />
+      )}
     </header>
   );
 }

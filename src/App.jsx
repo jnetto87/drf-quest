@@ -46,7 +46,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Cabecalho progresso={progresso} />
+      <Cabecalho progresso={progresso} onProgressoAtualizado={atualizarProgresso} />
 
       <main className="app__conteudo">
         {aba === 'aprender' && (

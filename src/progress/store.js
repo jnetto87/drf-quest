@@ -11,6 +11,7 @@ const estadoInicial = {
   exerciciosErrados: {}, // { [exercicioId]: quantidadeDeErros } — alimenta o filtro "refazer o que errei"
   exerciciosRespondidos: 0,
   acertosTotais: 0,
+  atualizadoEm: null, // ISO datetime da última alteração local — usado no last-write-wins da sincronização
 };
 
 let cache = null;
@@ -23,6 +24,15 @@ export async function carregarProgresso() {
 }
 
 async function salvar(novoEstado) {
+  const comCarimbo = { ...novoEstado, atualizadoEm: new Date().toISOString() };
+  cache = comCarimbo;
+  await set(KEY, comCarimbo);
+  return comCarimbo;
+}
+
+// Usado só pela sincronização: substitui o progresso local inteiro por um vindo
+// da nuvem, sem mexer no carimbo de tempo (ele já vem preenchido do servidor).
+export async function substituirProgresso(novoEstado) {
   cache = novoEstado;
   await set(KEY, novoEstado);
   return novoEstado;
