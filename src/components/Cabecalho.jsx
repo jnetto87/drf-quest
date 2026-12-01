@@ -11,30 +11,32 @@ export default function Cabecalho({ progresso, onProgressoAtualizado }) {
 
   return (
     <header className="cabecalho">
-      <span className="cabecalho__logo">
-        DRF<span className="cabecalho__logo-destaque">Quest</span>
-      </span>
+      <div className="cabecalho__conteudo">
+        <span className="cabecalho__logo">
+          DRF<span className="cabecalho__logo-destaque">Quest</span>
+        </span>
 
-      <div className="cabecalho__indicadores">
-        <button
-          className="icone-botao cabecalho__sync"
-          onClick={() => setModalAberto('sync')}
-          aria-label="Sincronizar progresso"
-        >
-          <RefreshCw size={18} />
-        </button>
-        <button
-          className="indicador indicador--streak"
-          onClick={() => setModalAberto('streak')}
-          aria-label="Ver detalhes da sequência de estudos"
-        >
-          <Flame size={18} />
-          <span>{progresso.streak}</span>
-        </button>
-        <button className="indicador indicador--xp" onClick={() => setModalAberto('xp')} aria-label="Ver detalhes do XP">
-          <Gem size={18} />
-          <span>{progresso.xp}</span>
-        </button>
+        <div className="cabecalho__indicadores">
+          <button
+            className="icone-botao cabecalho__sync"
+            onClick={() => setModalAberto('sync')}
+            aria-label="Sincronizar progresso"
+          >
+            <RefreshCw size={18} />
+          </button>
+          <button
+            className="indicador indicador--streak"
+            onClick={() => setModalAberto('streak')}
+            aria-label="Ver detalhes da sequência de estudos"
+          >
+            <Flame size={18} />
+            <span>{progresso.streak}</span>
+          </button>
+          <button className="indicador indicador--xp" onClick={() => setModalAberto('xp')} aria-label="Ver detalhes do XP">
+            <Gem size={18} />
+            <span>{progresso.xp}</span>
+          </button>
+        </div>
       </div>
 
       {modalAberto === 'xp' && <ModalXP progresso={progresso} onFechar={() => setModalAberto(null)} />}

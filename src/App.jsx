@@ -59,22 +59,24 @@ export default function App() {
       </main>
 
       <nav className="app__nav">
-        {ABAS.map((item) => {
-          const Icone = item.icone;
-          const ativo = aba === item.id;
-          return (
-            <button
-              key={item.id}
-              className={`app__nav-item ${ativo ? 'app__nav-item--ativo' : ''}`}
-              onClick={() => setAba(item.id)}
-            >
-              <span className="app__nav-icone">
-                <Icone size={22} strokeWidth={ativo ? 2.5 : 2} />
-              </span>
-              <span className="app__nav-rotulo">{item.rotulo}</span>
-            </button>
-          );
-        })}
+        <div className="app__nav-conteudo">
+          {ABAS.map((item) => {
+            const Icone = item.icone;
+            const ativo = aba === item.id;
+            return (
+              <button
+                key={item.id}
+                className={`app__nav-item ${ativo ? 'app__nav-item--ativo' : ''}`}
+                onClick={() => setAba(item.id)}
+              >
+                <span className="app__nav-icone">
+                  <Icone size={22} strokeWidth={ativo ? 2.5 : 2} />
+                </span>
+                <span className="app__nav-rotulo">{item.rotulo}</span>
+              </button>
+            );
+          })}
+        </div>
       </nav>
     </div>
   );
