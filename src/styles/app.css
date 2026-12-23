@@ -23,8 +23,8 @@
 }
 
 .cabecalho__conteudo {
-  max-width: 720px;
-  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -32,6 +32,9 @@
 }
 
 .cabecalho__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-weight: 800;
   font-size: 1.1rem;
   letter-spacing: -0.01em;
@@ -96,16 +99,16 @@
   z-index: 50;
   background: rgba(0, 0, 0, 0.55);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: var(--space-5);
+  padding: 70px 16px;
   animation: entrada-suave 0.15s ease;
 }
 
 .modal-cartao {
   position: relative;
   width: 100%;
-  max-width: 340px;
+  max-width: min(92vw, 440px);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -120,6 +123,17 @@
   right: var(--space-3);
   width: 32px;
   height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.modal-cartao__fechar:hover {
+  color: var(--color-text);
 }
 
 .modal-cartao__icone {
@@ -252,7 +266,7 @@
 
 /* Painel de sincronização */
 .modal-cartao--sync {
-  max-width: 380px;
+  max-width: min(92vw, 480px);
   text-align: left;
 }
 .modal-cartao--sync .modal-cartao__icone {
@@ -341,8 +355,8 @@
 }
 
 .app__nav-conteudo {
-  max-width: 720px;
-  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
@@ -392,7 +406,7 @@
   border-bottom: 1px solid var(--color-border);
 }
 .secao__numero {
-  color: var(--color-primary);
+  color: var(--secao-cor, var(--color-primary));
   font-weight: 700;
   font-size: 0.8rem;
   letter-spacing: 0.05em;
@@ -415,7 +429,7 @@
   margin-bottom: var(--space-5);
 }
 .unidade__numero {
-  color: var(--color-accent);
+  color: var(--secao-cor, var(--color-accent));
   font-weight: 700;
   font-size: 0.8rem;
   letter-spacing: 0.05em;
@@ -433,7 +447,7 @@
   margin-top: var(--space-2);
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--secao-cor, var(--color-primary));
 }
 
 .trilha {
@@ -457,15 +471,15 @@
 }
 
 .no-trilha--disponivel {
-  border-color: var(--color-primary);
+  border-color: var(--secao-cor, var(--color-primary));
 }
 .no-trilha--disponivel .no-trilha__icone {
-  background: var(--color-primary);
+  background: var(--secao-cor, var(--color-primary));
   color: var(--color-primary-contrast);
 }
 
 .no-trilha--concluida .no-trilha__icone {
-  background: var(--color-accent);
+  background: var(--secao-cor, var(--color-accent));
   color: var(--color-bg);
 }
 
@@ -949,4 +963,226 @@
 .progresso-unidade__status--pendente {
   color: var(--color-text-dim);
   background: var(--color-locked);
+}
+
+/* Breadcrumb da lição e tela de conclusão (rodada 1) */
+.licao__trilha {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.licao-conclusao {
+  max-width: 560px;
+  margin: 48px auto 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  animation: entrada-suave 0.35s ease;
+}
+.licao-conclusao h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.licao-conclusao p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+.licao-conclusao__voltar {
+  text-align: center;
+}
+
+/* Responsividade — revisão 23/12/2026 */
+img, video, table {
+  max-width: 100%;
+}
+.licao__conteudo > * {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.modal-cartao {
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+}
+@media (max-width: 420px) {
+  .cabecalho__conteudo {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+  .cabecalho__logo {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .indicador {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.85rem;
+  }
+  .app__conteudo {
+    padding: var(--space-3);
+    padding-bottom: 96px;
+  }
+  .licao__conteudo {
+    padding: var(--space-2) var(--space-4) var(--space-4);
+  }
+  .modal-overlay {
+    padding: 56px 12px 12px;
+  }
+}
+
+/* Seletor de seções (leque) */
+.secao__cabecalho-botao {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 0 var(--space-4);
+  margin-bottom: var(--space-6);
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.secao__trocar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--secao-cor, var(--color-primary));
+}
+.seletor-secoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  text-align: left;
+}
+.seletor-secao {
+  display: block;
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+.seletor-secao--atual {
+  border-color: var(--secao-cor, var(--color-primary));
+}
+.seletor-secao__numero {
+  color: var(--secao-cor, var(--color-primary));
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.seletor-secao h4 {
+  margin: var(--space-1) 0;
+}
+.seletor-secao p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+.seletor-secao__progresso {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--secao-cor, var(--color-primary));
+}
+
+/* Exercício de escrever código */
+.escrever-codigo__editor {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-surface-raised);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  resize: vertical;
+  white-space: pre;
+  overflow-x: auto;
+}
+.escrever-codigo__editor:focus {
+  outline: none;
+  border-color: var(--secao-cor, var(--color-accent));
+}
+.escrever-codigo__faltando {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+}
+
+/* Efeitos suaves — apps modernos, sem firula (23/12/2026) */
+.no-trilha,
+.seletor-secao,
+.indicador,
+.icone-botao,
+.botao,
+.app__nav-item {
+  transition: transform 0.15s ease, border-color 0.15s ease,
+    background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+@media (hover: hover) {
+  .no-trilha:not(:disabled):hover,
+  .seletor-secao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+  .botao--primario:hover {
+    filter: brightness(1.08);
+  }
+}
+.no-trilha:not(:disabled):active,
+.seletor-secao:active,
+.botao:active {
+  transform: scale(0.98);
+}
+.unidade,
+.secao__cabecalho {
+  animation: entrada-suave 0.3s ease both;
+}
+.unidade:nth-of-type(2) { animation-delay: 0.04s; }
+.unidade:nth-of-type(3) { animation-delay: 0.08s; }
+.unidade:nth-of-type(4) { animation-delay: 0.12s; }
+.barra-progresso__preenchida {
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.feedback {
+  animation: entrada-suave 0.25s ease both;
+}
+.modal-cartao {
+  animation: entrada-suave 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .unidade,
+  .secao__cabecalho,
+  .feedback,
+  .modal-cartao {
+    animation: none;
+  }
+  .no-trilha,
+  .seletor-secao,
+  .botao {
+    transition: none;
+  }
+}
+
+.cabecalho__logo-icone {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  flex-shrink: 0;
 }

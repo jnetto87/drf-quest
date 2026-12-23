@@ -177,7 +177,7 @@ export const unidade2 = {
         {
           tipo: 'codigo',
           linguagem: 'python',
-          codigo: '# terminal\npip install djangorestframework\n\n# settings.py\nINSTALLED_APPS = [\n    "django.contrib.admin",\n    "django.contrib.auth",\n    "django.contrib.contenttypes",\n    "django.contrib.sessions",\n    "django.contrib.messages",\n    "django.contrib.staticfiles",\n    "rest_framework",  # <- adicionado aqui\n]',
+          codigo: '# terminal\npip install djangorestframework\n\n# settings.py\nINSTALLED_APPS = [\n    "django.contrib.admin",\n    "django.contrib.auth",\n    "django.contrib.contenttypes",\n    "django.contrib.sessions",\n    "django.contrib.messages",\n    "django.contrib.staticfiles",\n    "rest_framework",\n    # ^ adicionado aqui\n]',
         },
       ],
       exercicios: [

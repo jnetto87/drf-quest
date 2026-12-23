@@ -62,7 +62,7 @@ export default function PainelSincronizacao({ progresso, onFechar, onProgressoAt
         </div>
 
         <div className="campo">
-          <label htmlFor="sync-pin">Senha code</label>
+          <label htmlFor="sync-pin">PIN de sincronização</label>
           <input
             id="sync-pin"
             type="password"

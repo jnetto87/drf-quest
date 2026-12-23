@@ -1,9 +1,10 @@
 import { secao1 } from './secao-1/index.js';
+import { secao2 } from './secao-2/index.js';
 
 // Cada seção nova vira uma pasta própria (secao-2/, secao-3/...) com um index.js
 // igual esse, e entra aqui no array. Cada unidade dentro dela também é uma pasta
 // própria (unidade-1/, unidade-2/...), igual já está organizado dentro de secao-1/.
-export const secoes = [secao1];
+export const secoes = [secao1, secao2];
 
 // Achata seções > unidades > lições numa lista única, na ordem em que aparecem.
 // É essa ordem que define o desbloqueio sequencial da trilha.

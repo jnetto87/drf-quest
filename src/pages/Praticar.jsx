@@ -3,12 +3,14 @@ import { secoes } from '../curriculum/index.js';
 import MultiplaEscolha from '../exercises/MultiplaEscolha.jsx';
 import VerdadeiroFalso from '../exercises/VerdadeiroFalso.jsx';
 import CompletarLacuna from '../exercises/CompletarLacuna.jsx';
+import EscreverCodigo from '../exercises/EscreverCodigo.jsx';
 import { registrarRespostaExercicio } from '../progress/store.js';
 
 const COMPONENTE_POR_TIPO = {
   multipla_escolha: MultiplaEscolha,
   verdadeiro_falso: VerdadeiroFalso,
   completar_lacuna: CompletarLacuna,
+  escrever_codigo: EscreverCodigo,
 };
 
 // Monta a lista de exercícios disponíveis: só de lições já concluídas pelo menos uma vez
@@ -65,9 +67,19 @@ export default function Praticar({ progresso, onProgressoAtualizado }) {
         <Componente
           key={exercicioAtivo.id}
           exercicio={exercicioAtivo}
-          onResponder={async ({ correto }) => {
-            await registrarRespostaExercicio({ exercicioId: exercicioAtivo.id, correto });
-            setConcluidoAgora(true);
+          onResponder={async ({ correto, tentativa, final }) => {
+            // Retry: erro só registra na 1ª tentativa; acerto no retry vale metade do XP.
+            if (tentativa === 1) {
+              await registrarRespostaExercicio({ exercicioId: exercicioAtivo.id, correto });
+            } else if (correto) {
+              await registrarRespostaExercicio({
+                exercicioId: exercicioAtivo.id,
+                correto: true,
+                xpPorAcerto: 5,
+                apenasXp: true,
+              });
+            }
+            if (final) setConcluidoAgora(true);
             onProgressoAtualizado();
           }}
         />

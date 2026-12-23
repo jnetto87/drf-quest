@@ -68,11 +68,17 @@ export async function registrarEstudoHoje() {
   return salvar({ ...estado, streak: novoStreak, ultimoEstudoISO: hoje, diasEstudados });
 }
 
-export async function registrarRespostaExercicio({ exercicioId, correto, xpPorAcerto = 10 }) {
+// apenasXp: acerto no retry soma só o XP (metade), sem contar de novo nas
+// estatísticas de respondidos/acertos — o erro já foi registrado na 1ª tentativa.
+export async function registrarRespostaExercicio({ exercicioId, correto, xpPorAcerto = 10, apenasXp = false }) {
   const estado = await carregarProgresso();
   await registrarEstudoHoje();
   const atualizado = { ...cache };
 
+  if (apenasXp) {
+    if (correto) atualizado.xp += xpPorAcerto;
+    return salvar(atualizado);
+  }
   atualizado.exerciciosRespondidos += 1;
   if (correto) {
     atualizado.acertosTotais += 1;

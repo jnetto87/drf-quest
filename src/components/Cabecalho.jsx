@@ -1,22 +1,43 @@
 import { useState } from 'react';
-import { Flame, Gem, X, RefreshCw } from 'lucide-react';
+import { Flame, Gem, X, RefreshCw, BookOpen } from 'lucide-react';
 import { proximoMarcoXP, obterSemanaAtual } from '../progress/store.js';
 import { contarTotais } from '../curriculum/index.js';
 import PainelSincronizacao from './PainelSincronizacao.jsx';
 
 const PASSO_XP = 175;
 
-export default function Cabecalho({ progresso, onProgressoAtualizado }) {
+export default function Cabecalho({ progresso, onProgressoAtualizado, onAbrirSecoes }) {
   const [modalAberto, setModalAberto] = useState(null); // 'xp' | 'streak' | 'sync' | null
 
   return (
     <header className="cabecalho">
       <div className="cabecalho__conteudo">
         <span className="cabecalho__logo">
-          DRF<span className="cabecalho__logo-destaque">Quest</span>
+          <svg className="cabecalho__logo-icone" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="15" fill="#58cc02" />
+            <path
+              d="M23 20 L11 32 L23 44 M41 20 L53 32 L41 44"
+              fill="none"
+              stroke="#0f1419"
+              strokeWidth="5.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path d="M37 15 L27 49" stroke="#0f1419" strokeWidth="5.5" strokeLinecap="round" />
+          </svg>
+          <span>DRF<span className="cabecalho__logo-destaque">Quest</span></span>
         </span>
 
         <div className="cabecalho__indicadores">
+          {onAbrirSecoes && (
+            <button
+              className="icone-botao cabecalho__sync"
+              onClick={onAbrirSecoes}
+              aria-label="Trocar de seção"
+            >
+              <BookOpen size={18} />
+            </button>
+          )}
           <button
             className="icone-botao cabecalho__sync"
             onClick={() => setModalAberto('sync')}

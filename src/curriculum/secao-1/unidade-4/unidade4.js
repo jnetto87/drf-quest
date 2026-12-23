@@ -18,7 +18,7 @@ export const unidade4 = {
         {
           tipo: 'codigo',
           linguagem: 'texto',
-          codigo: '# instalar o Django\npip install django\n\n# criar um projeto novo chamado "core"\ndjango-admin startproject core\n\ncore/\n├── manage.py\n└── core/\n    ├── settings.py\n    ├── urls.py\n    ├── asgi.py\n    └── wsgi.py',
+          codigo: '# instalar o Django\npip install django\n\n# criar um projeto novo\n# chamado "core"\ndjango-admin startproject core\n\ncore/\n├── manage.py\n└── core/\n    ├── settings.py\n    ├── urls.py\n    ├── asgi.py\n    └── wsgi.py',
         },
       ],
       exercicios: [
@@ -102,7 +102,7 @@ export const unidade4 = {
         {
           tipo: 'codigo',
           linguagem: 'python',
-          codigo: '# settings.py (trecho)\nDEBUG = True\n\nALLOWED_HOSTS = []  # vazio = só localhost em modo DEBUG\n\nINSTALLED_APPS = [\n    "django.contrib.admin",\n    "django.contrib.auth",\n    # ...\n]',
+          codigo: '# settings.py (trecho)\nDEBUG = True\n\n# vazio = só localhost\n# em modo DEBUG\nALLOWED_HOSTS = []\n\nINSTALLED_APPS = [\n    "django.contrib.admin",\n    "django.contrib.auth",\n    # ...\n]',
         },
         {
           tipo: 'texto',
@@ -148,7 +148,7 @@ export const unidade4 = {
         {
           tipo: 'codigo',
           linguagem: 'texto',
-          codigo: 'python manage.py runserver        # sobe o servidor local\npython manage.py startapp nome     # cria um novo app\npython manage.py makemigrations    # gera as migrações a partir dos models\npython manage.py migrate           # aplica as migrações no banco\npython manage.py createsuperuser   # cria um usuário admin',
+          codigo: '# sobe o servidor local\npython manage.py runserver\n\n# cria um novo app\npython manage.py startapp nome\n\n# gera as migrações\n# a partir dos models\npython manage.py makemigrations\n\n# aplica as migrações\n# no banco\npython manage.py migrate\n\n# cria um usuário admin\npython manage.py createsuperuser',
         },
       ],
       exercicios: [
